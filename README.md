@@ -2,7 +2,7 @@
 
 A modern full-stack web application with Next.js frontend and Django REST API backend, featuring authentication, user management, and photo album functionality.
 
-##  Features
+## Features
 
 - **Authentication System**: Secure login/logout with NextAuth.js
 - **User Management**: View and manage user profiles
@@ -14,11 +14,12 @@ A modern full-stack web application with Next.js frontend and Django REST API ba
 - **Testing Suite**: Comprehensive manual and automated tests
 - **Performance Monitoring**: Built-in performance testing
 
-##  Architecture
+## Architecture
 
 This application follows a modern full-stack architecture:
 
 ### Frontend (Next.js 15)
+
 - **Framework**: Next.js 15 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
@@ -27,6 +28,7 @@ This application follows a modern full-stack architecture:
 - **Testing**: Playwright for E2E testing
 
 ### Backend (Django REST)
+
 - **Framework**: Django 5.2 with Django REST Framework
 - **Authentication**: JWT tokens with Simple JWT
 - **Database**: PostgreSQL
@@ -42,9 +44,10 @@ This application follows a modern full-stack architecture:
 - **Redis** 6+ (for caching)
 - **Git**
 
-##  Installation
+## Installation
 
 ### 1. Clone the Repository
+
 ```bash
 git clone <https://github.com/davymonte80/web-app-qa.git>
 cd web-app-qa
@@ -97,6 +100,7 @@ npm run dev
 ### 4. Environment Configuration
 
 #### Backend (.env)
+
 ```env
 DEBUG=True
 SECRET_KEY=your-secret-key-here
@@ -107,6 +111,7 @@ CORS_ORIGIN_WHITELIST=http://localhost:3000
 ```
 
 #### Frontend (.env.local)
+
 ```env
 NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=your-nextauth-secret-here
@@ -116,6 +121,7 @@ NEXT_PUBLIC_API_URL=http://localhost:8000/api
 ## 🚀 Running the Application
 
 ### Development Mode
+
 ```bash
 # Terminal 1: Backend
 cd backend && python manage.py runserver
@@ -125,6 +131,7 @@ cd frontend && npm run dev
 ```
 
 ### Production Mode
+
 ```bash
 # Build and start frontend
 cd frontend
@@ -139,7 +146,9 @@ gunicorn --config gunicorn.conf.py core.wsgi
 ## 🧪 Testing
 
 ### Manual Testing
+
 Comprehensive test cases are documented in `tests/manual/TEST_CASES.md`. These include:
+
 - Authentication flows
 - Navigation testing
 - API endpoint testing
@@ -148,6 +157,7 @@ Comprehensive test cases are documented in `tests/manual/TEST_CASES.md`. These i
 ### Automated Testing
 
 #### Frontend Tests (Playwright)
+
 ```bash
 cd frontend
 npx playwright test --headed  # Run tests with browser UI
@@ -155,6 +165,7 @@ npx playwright test            # Run headless tests
 ```
 
 #### Backend Tests (pytest)
+
 ```bash
 cd backend
 python manage.py test
@@ -162,12 +173,14 @@ pytest --cov=. --cov-report=html  # With coverage report
 ```
 
 #### API Tests
+
 ```bash
 cd tests/api
 python -m pytest api_tests.py -v
 ```
 
 ### Performance Testing
+
 ```bash
 cd tests/performance
 python performance_tests.py
@@ -200,18 +213,22 @@ web-app-qa/
 ## 🔌 API Endpoints
 
 ### Authentication
+
 - `POST /api/token/` - Obtain JWT token
 - `POST /api/token/refresh/` - Refresh JWT token
 
 ### Users
+
 - `GET /api/users/` - List all users
 - `GET /api/users/{id}/` - Get user details
 
 ### Albums
+
 - `GET /api/albums/` - List all albums
 - `GET /api/albums/{id}/` - Get album details
 
 ### Photos
+
 - `GET /api/photos/` - List all photos
 - `GET /api/photos/{id}/` - Get photo details
 
@@ -236,6 +253,7 @@ web-app-qa/
 ## 🗄️ Database Schema
 
 The application uses PostgreSQL with the following main models:
+
 - **User**: Extended Django user model
 - **Album**: Photo albums with metadata
 - **Photo**: Individual photos with EXIF data
@@ -244,12 +262,14 @@ The application uses PostgreSQL with the following main models:
 ## 🚀 Deployment
 
 ### Docker Deployment
+
 ```bash
 # Build and run with Docker Compose
 docker-compose up --build
 ```
 
 ### Production Checklist
+
 - [ ] Set DEBUG=False in Django settings
 - [ ] Configure production database
 - [ ] Set up SSL certificates
@@ -266,6 +286,7 @@ docker-compose up --build
 5. Open a Pull Request
 
 ### Development Guidelines
+
 - Follow PEP 8 for Python code
 - Use TypeScript for frontend code
 - Write tests for new features

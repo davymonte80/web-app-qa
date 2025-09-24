@@ -35,7 +35,7 @@ export default function Login() {
           setError("Authentication failed. Please try again.");
         }
       }
-    } catch (error) {
+    } catch {
       setError("An error occurred during login. Please try again.");
     } finally {
       setIsLoading(false);
