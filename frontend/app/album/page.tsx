@@ -24,7 +24,7 @@ export default function Album() {
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
     if (session) {
-      fetch("/api/albums", {
+      fetch("http://localhost:8000/api/albums", {
         headers: { Authorization: `Bearer ${session?.user?.accessToken ?? ""}` },
       })
         .then((res) => res.json())

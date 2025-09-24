@@ -23,7 +23,7 @@ export default function Photo() {
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
     if (session) {
-      fetch("/api/photos", {
+      fetch("http://localhost:8000/api/photos", {
         headers: {
           Authorization: `Bearer ${
             session?.user?.accessToken || ""

@@ -7,17 +7,17 @@ export default function Register() {
   const [success, setSuccess] = useState("");
   const router = useRouter();
 
-  const handleSubmit = async (e: {
-    preventDefault: () => void;
-    target: { username: { value: any }; password: { value: any } };
-  }) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const username = (form.elements.namedItem("username") as HTMLInputElement).value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
     const res = await fetch("/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        username: e.target.username.value,
-        password: e.target.password.value,
+        username,
+        password,
       }),
     });
     const data = await res.json();
